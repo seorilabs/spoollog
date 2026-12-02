@@ -104,15 +104,16 @@ export function App() {
 
   const hydratedRef = useRef(false);
   const persistQueueRef = useRef<Promise<void>>(Promise.resolve());
-  const skipNextPersistRef = useRef(false);
+  const lastPersistedJsonRef = useRef<string | null>(null);
 
   const foundation = usePlatformBootstrap({
     appSlug,
     onHydrate: async (storage) => {
       const raw = await storage.getString(SPOOL_LOG_STORAGE_KEY);
+      const hydrated = deserializeSpoolLogState(raw);
       hydratedRef.current = true;
-      skipNextPersistRef.current = true;
-      setState(deserializeSpoolLogState(raw));
+      lastPersistedJsonRef.current = serializeSpoolLogState(hydrated);
+      setState(hydrated);
     },
   });
 
@@ -125,11 +126,11 @@ export function App() {
     if (!foundation.ready || !hydratedRef.current) {
       return;
     }
-    if (skipNextPersistRef.current) {
-      skipNextPersistRef.current = false;
+    const serialized = serializeSpoolLogState(state);
+    if (serialized === lastPersistedJsonRef.current) {
       return;
     }
-    const serialized = serializeSpoolLogState(state);
+    lastPersistedJsonRef.current = serialized;
     persistQueueRef.current = persistQueueRef.current
       .catch(() => undefined)
       .then(() => foundation.storage.setString(SPOOL_LOG_STORAGE_KEY, serialized));
@@ -236,8 +237,9 @@ export function App() {
   const handleDeleteAll = useCallback(async () => {
     await persistQueueRef.current.catch(() => undefined);
     await foundation.clearAllLocalData();
-    skipNextPersistRef.current = true;
-    setState(createInitialSpoolLogState());
+    const emptyState = createInitialSpoolLogState();
+    lastPersistedJsonRef.current = serializeSpoolLogState(emptyState);
+    setState(emptyState);
     setPreselectedCalcSpoolId(null);
     setQuoteUnlockedInSession(false);
     setActiveModal(null);

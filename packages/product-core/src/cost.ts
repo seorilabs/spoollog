@@ -233,8 +233,10 @@ export function getPrintLogSummary(jobs: readonly PrintJob[]): PrintLogSummary {
     const safeCost = Math.max(0, job.totalCost);
     totalCost += safeCost;
     totalSuggestedRevenue += Math.max(0, job.suggestedPrice);
-    const cur = job.currency ?? "USD";
-    costByCurrency[cur] = Number(((costByCurrency[cur] ?? 0) + safeCost).toFixed(2));
+    if (safeCost > 0) {
+      const cur = job.currency ?? "USD";
+      costByCurrency[cur] = Number(((costByCurrency[cur] ?? 0) + safeCost).toFixed(2));
+    }
   }
 
   const totalJobs = jobs.length;

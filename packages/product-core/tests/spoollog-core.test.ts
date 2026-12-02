@@ -519,6 +519,20 @@ describe("State serialization, backup envelope restore, and shared AdFrequencyGu
     expect(summary.currencies.sort()).toEqual(["KRW", "USD"]);
     expect(summary.costByCurrency.USD).toBeCloseTo(2, 2);
     expect(summary.costByCurrency.KRW).toBeCloseTo(2500, 0);
+
+    // Zero-cost entry in another currency should not pollute active currency totals
+    const zeroEurState = logPrintJob(mixState, {
+      id: "mix-eur-zero",
+      jobName: "Free Test",
+      spoolId: null,
+      filamentGrams: 0,
+      printMinutes: 0,
+      status: "completed",
+      breakdown: { ...usdBreakdown, totalCost: 0, suggestedTotalPrice: 0 },
+      currency: "EUR",
+      nowIso: NOW,
+    });
+    expect(getPrintLogSummary(zeroEurState.printJobs).currencies.sort()).toEqual(["KRW", "USD"]);
   });
 
   it("exposes shared AdFrequencyGuard from @seorilabs/app-core", () => {
