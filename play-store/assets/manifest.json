@@ -1,0 +1,59 @@
+{
+  "out_dir": "play-store/assets",
+  "background": "#12151A",
+  "items": [
+    {
+      "id": "play-icon",
+      "kind": "icon",
+      "path": "icon-512.png",
+      "width": 512,
+      "height": 512,
+      "background": "#12151A"
+    },
+    {
+      "id": "feature-graphic",
+      "kind": "feature_graphic",
+      "path": "feature-graphic.png",
+      "width": 1024,
+      "height": 500,
+      "background": "#12151A"
+    },
+    {
+      "id": "shot-01-spools",
+      "kind": "phone",
+      "path": "screenshots/01-spools.png",
+      "width": 1080,
+      "height": 1920,
+      "background": "#12151A"
+    },
+    {
+      "id": "shot-02-scale",
+      "kind": "phone",
+      "path": "screenshots/02-scale-tare.png",
+      "width": 1080,
+      "height": 1920,
+      "background": "#12151A"
+    },
+    {
+      "id": "shot-03-cost",
+      "kind": "phone",
+      "path": "screenshots/03-cost-calculator.png",
+      "width": 1080,
+      "height": 1920,
+      "background": "#12151A"
+    },
+    {
+      "id": "shot-04-log",
+      "kind": "phone",
+      "path": "screenshots/04-print-log.png",
+      "width": 1080,
+      "height": 1920,
+      "background": "#12151A"
+    }
+  ],
+  "rules": [
+    { "kind": "icon", "min": 1 },
+    { "kind": "feature_graphic", "min": 1 },
+    { "kind": "phone", "min": 2 }
+  ]
+}

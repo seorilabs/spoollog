@@ -1,0 +1,72 @@
+import React from "react";
+import { Share } from "react-native";
+import { File, Paths } from "expo-file-system";
+import * as Sharing from "expo-sharing";
+import {
+  AnchoredBanner,
+  useAppBootstrap,
+  type AppBootstrapController,
+  type AppBootstrapOptions,
+} from "@seorilabs/app-mobile-kit";
+import type { KeyValueStoragePort } from "@seorilabs/product-core";
+
+export interface PlatformBootstrapController {
+  ready: boolean;
+  consent: AppBootstrapController["consent"];
+  storage: KeyValueStoragePort;
+  recordCoreTaskCompleted: (placement?: string) => Promise<{ shown: boolean; rewarded: boolean } | undefined>;
+  showRewardedUnlock: (placement?: string) => Promise<{ shown: boolean; rewarded: boolean } | undefined>;
+  openPrivacyOptions: () => Promise<AppBootstrapController["consent"]>;
+  exportLocalBackup: () => Promise<string>;
+  clearAllLocalData: () => Promise<void>;
+}
+
+export function usePlatformBootstrap(options: {
+  appSlug: string;
+  onHydrate?: (storage: KeyValueStoragePort) => Promise<void>;
+}): PlatformBootstrapController {
+  const bootstrapOptions: AppBootstrapOptions = {
+    appSlug: options.appSlug,
+    onHydrate: options.onHydrate,
+  };
+  return useAppBootstrap(bootstrapOptions);
+}
+
+export function PlatformBannerSlot({
+  canRequestAds,
+  backgroundColor,
+  dividerColor,
+}: {
+  canRequestAds: boolean;
+  backgroundColor: string;
+  dividerColor: string;
+}) {
+  return (
+    <AnchoredBanner
+      canRequestAds={canRequestAds}
+      backgroundColor={backgroundColor}
+      dividerColor={dividerColor}
+    />
+  );
+}
+
+export async function shareQuoteDocument(params: {
+  quoteId: string;
+  text: string;
+  html: string;
+  format: "text" | "html";
+}): Promise<boolean> {
+  if (params.format === "html") {
+    const file = new File(Paths.cache, `${params.quoteId.toLowerCase()}.html`);
+    file.write(params.html);
+    if (await Sharing.isAvailableAsync()) {
+      await Sharing.shareAsync(file.uri, {
+        mimeType: "text/html",
+        dialogTitle: params.quoteId,
+      });
+      return true;
+    }
+  }
+  await Share.share({ message: params.text, title: params.quoteId });
+  return true;
+}
