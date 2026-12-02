@@ -22,6 +22,7 @@ import {
   getInventorySummary,
   getPrintLogSummary,
   getSpoolHealthStatus,
+  loadSampleSpools,
   logPrintJob,
   parseSpoolLogBackupJson,
   serializeSpoolLogState,
@@ -425,6 +426,99 @@ describe("State serialization, backup envelope restore, and shared AdFrequencyGu
     state = deletePrintJob(state, "fail-1", { restoreSpoolWeight: false });
     expect(state.printJobs).toHaveLength(0);
     expect(state.spools[0]?.remainingGrams).toBe(240);
+  });
+
+  it("prevents duplicate sample spool IDs, respects free cap, normalizes partial printJobs, and aggregates mixed currencies", () => {
+    // 1. Sample spool deduplication and cap enforcement
+    let state = createInitialSpoolLogState();
+    state = loadSampleSpools(state, NOW);
+    state = loadSampleSpools(state, NOW);
+    expect(state.spools).toHaveLength(3);
+
+    // 2. Partial printJob record normalization on backup restore (no crash on missing createdAtIso/color)
+    const partialRaw = JSON.stringify({
+      schemaVersion: 1,
+      spools: [],
+      printJobs: [
+        {
+          id: "j-partial",
+          jobName: "Legacy Part",
+          filamentGrams: 50,
+          totalCost: 4.5,
+          status: "completed",
+        },
+      ],
+    });
+    const restored = deserializeSpoolLogState(partialRaw);
+    expect(restored.printJobs).toHaveLength(1);
+    expect(restored.printJobs[0]?.createdAtIso).toBe("");
+    expect(restored.printJobs[0]?.spoolColorHex).toBe("#64748B");
+    expect(restored.printJobs[0]?.currency).toBe("USD");
+
+    // 3. Mixed currency summary keeps currency totals distinct
+    const usdBreakdown = calculatePrintCost(
+      {
+        jobName: "USD Job",
+        filamentGrams: 100,
+        printMinutes: 60,
+        pricePerKg: 20,
+        failureRatePercent: 0,
+        printerWatts: 0,
+        electricityRatePerKwh: 0,
+        machineRatePerHour: 0,
+        laborCost: 0,
+        hardwareCost: 0,
+        markupPercent: 0,
+        quantity: 1,
+        currency: "USD",
+      },
+      null,
+    );
+    const krwBreakdown = calculatePrintCost(
+      {
+        jobName: "KRW Job",
+        filamentGrams: 100,
+        printMinutes: 60,
+        pricePerKg: 25000,
+        failureRatePercent: 0,
+        printerWatts: 0,
+        electricityRatePerKwh: 0,
+        machineRatePerHour: 0,
+        laborCost: 0,
+        hardwareCost: 0,
+        markupPercent: 0,
+        quantity: 1,
+        currency: "KRW",
+      },
+      null,
+    );
+    let mixState = createInitialSpoolLogState();
+    mixState = logPrintJob(mixState, {
+      id: "mix-usd",
+      jobName: "USD Job",
+      spoolId: null,
+      filamentGrams: 100,
+      printMinutes: 60,
+      status: "completed",
+      breakdown: usdBreakdown,
+      currency: "USD",
+      nowIso: NOW,
+    });
+    mixState = logPrintJob(mixState, {
+      id: "mix-krw",
+      jobName: "KRW Job",
+      spoolId: null,
+      filamentGrams: 100,
+      printMinutes: 60,
+      status: "completed",
+      breakdown: krwBreakdown,
+      currency: "KRW",
+      nowIso: NOW,
+    });
+    const summary = getPrintLogSummary(mixState.printJobs);
+    expect(summary.currencies.sort()).toEqual(["KRW", "USD"]);
+    expect(summary.costByCurrency.USD).toBeCloseTo(2, 2);
+    expect(summary.costByCurrency.KRW).toBeCloseTo(2500, 0);
   });
 
   it("exposes shared AdFrequencyGuard from @seorilabs/app-core", () => {

@@ -56,6 +56,7 @@ export function CalculatorScreen({
   );
 
   const spoolChipsScrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  const userChoseCustomRef = useRef(false);
   const [selectedSpoolId, setSelectedSpoolId] = useState<string | null>(
     preselectedSpoolId ?? activeSpools[0]?.id ?? null,
   );
@@ -80,15 +81,18 @@ export function CalculatorScreen({
   // Consume one-shot navigation preselection without locking out subsequent user taps
   useEffect(() => {
     if (preselectedSpoolId && activeSpools.some((s) => s.id === preselectedSpoolId)) {
+      userChoseCustomRef.current = false;
       setSelectedSpoolId(preselectedSpoolId);
       onConsumedPreselect();
     }
   }, [preselectedSpoolId, activeSpools, onConsumedPreselect]);
 
-  // If the currently selected spool was deleted or archived, fall back cleanly
+  // Keep spool selection synced when spools are added from empty state or deleted/archived
   useEffect(() => {
     if (selectedSpoolId !== null && !activeSpools.some((s) => s.id === selectedSpoolId)) {
       setSelectedSpoolId(activeSpools[0]?.id ?? null);
+    } else if (selectedSpoolId === null && !userChoseCustomRef.current && activeSpools.length > 0) {
+      setSelectedSpoolId(activeSpools[0]!.id);
     }
   }, [activeSpools, selectedSpoolId]);
 
@@ -219,7 +223,10 @@ export function CalculatorScreen({
                   key={spool.id}
                   testID={`spool-chip-${spool.id}`}
                   accessibilityRole="button"
-                  onPress={() => setSelectedSpoolId(spool.id)}
+                  onPress={() => {
+                    userChoseCustomRef.current = false;
+                    setSelectedSpoolId(spool.id);
+                  }}
                   style={[
                     styles.spoolChip,
                     {
@@ -248,7 +255,10 @@ export function CalculatorScreen({
             <Pressable
               testID="spool-chip-custom"
               accessibilityRole="button"
-              onPress={() => setSelectedSpoolId(null)}
+              onPress={() => {
+                userChoseCustomRef.current = true;
+                setSelectedSpoolId(null);
+              }}
               style={[
                 styles.spoolChip,
                 {

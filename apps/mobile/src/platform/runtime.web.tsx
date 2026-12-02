@@ -99,6 +99,8 @@ export function usePlatformBootstrap(options: {
         if (onHydrateRef.current) {
           await onHydrateRef.current(storageRef.current);
         }
+      } catch (err) {
+        console.warn("SpoolLog web hydration failed; preserving existing storage.", err);
       } finally {
         if (active) {
           setReady(true);

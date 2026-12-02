@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Pressable,
   StyleSheet,
@@ -14,10 +14,10 @@ import {
   addSpool,
   calibrateSpoolByGrossWeight,
   createInitialSpoolLogState,
-  createSampleSpools,
   deletePrintJob,
   deleteSpool,
   deserializeSpoolLogState,
+  loadSampleSpools,
   logPrintJob,
   serializeSpoolLogState,
   toggleArchiveSpool,
@@ -102,24 +102,38 @@ export function App() {
   const [activeModal, setActiveModal] = useState<ActiveModal>(null);
   const [quoteUnlockedInSession, setQuoteUnlockedInSession] = useState(false);
 
+  const hydratedRef = useRef(false);
+  const persistQueueRef = useRef<Promise<void>>(Promise.resolve());
+  const skipNextPersistRef = useRef(false);
+
   const foundation = usePlatformBootstrap({
     appSlug,
     onHydrate: async (storage) => {
       const raw = await storage.getString(SPOOL_LOG_STORAGE_KEY);
+      hydratedRef.current = true;
+      skipNextPersistRef.current = true;
       setState(deserializeSpoolLogState(raw));
     },
   });
 
-  const commitState = useCallback(
-    (updater: (prev: SpoolLogState) => SpoolLogState) => {
-      setState((prev) => {
-        const next = updater(prev);
-        void foundation.storage.setString(SPOOL_LOG_STORAGE_KEY, serializeSpoolLogState(next));
-        return next;
-      });
-    },
-    [foundation.storage],
-  );
+  // Pure state updater; side-effect persistence runs serialized inside useEffect below.
+  const commitState = useCallback((updater: (prev: SpoolLogState) => SpoolLogState) => {
+    setState(updater);
+  }, []);
+
+  useEffect(() => {
+    if (!foundation.ready || !hydratedRef.current) {
+      return;
+    }
+    if (skipNextPersistRef.current) {
+      skipNextPersistRef.current = false;
+      return;
+    }
+    const serialized = serializeSpoolLogState(state);
+    persistQueueRef.current = persistQueueRef.current
+      .catch(() => undefined)
+      .then(() => foundation.storage.setString(SPOOL_LOG_STORAGE_KEY, serialized));
+  }, [foundation.ready, foundation.storage, state]);
 
   const handleSaveSpool = useCallback(
     (input: SpoolInput) => {
@@ -138,10 +152,7 @@ export function App() {
 
   const handleLoadSamples = useCallback(() => {
     const nowIso = new Date().toISOString();
-    commitState((prev) => ({
-      ...prev,
-      spools: [...createSampleSpools(nowIso), ...prev.spools],
-    }));
+    commitState((prev) => loadSampleSpools(prev, nowIso));
   }, [commitState]);
 
   const handleApplyCalibration = useCallback(
@@ -223,7 +234,9 @@ export function App() {
   );
 
   const handleDeleteAll = useCallback(async () => {
+    await persistQueueRef.current.catch(() => undefined);
     await foundation.clearAllLocalData();
+    skipNextPersistRef.current = true;
     setState(createInitialSpoolLogState());
     setPreselectedCalcSpoolId(null);
     setQuoteUnlockedInSession(false);
@@ -269,9 +282,9 @@ export function App() {
           </Pressable>
         </View>
 
-        {/* Active Tab View */}
+        {/* Keep all three tabs mounted so unsaved calculator inputs survive tab switches */}
         <View style={styles.content}>
-          {activeTab === "spools" ? (
+          <View style={[styles.tabPane, activeTab !== "spools" && styles.tabPaneHidden]}>
             <SpoolsScreen
               state={state}
               t={t}
@@ -286,7 +299,8 @@ export function App() {
               }}
               onUnlockUnlimited={() => setActiveModal({ type: "rewarded", kind: "unlimited" })}
             />
-          ) : activeTab === "cost" ? (
+          </View>
+          <View style={[styles.tabPane, activeTab !== "cost" && styles.tabPaneHidden]}>
             <CalculatorScreen
               state={state}
               preselectedSpoolId={preselectedCalcSpoolId}
@@ -296,7 +310,8 @@ export function App() {
               onLogPrint={handleLogPrint}
               onOpenQuote={handleOpenQuoteRequest}
             />
-          ) : (
+          </View>
+          <View style={[styles.tabPane, activeTab !== "log" && styles.tabPaneHidden]}>
             <HistoryScreen
               state={state}
               t={t}
@@ -310,7 +325,7 @@ export function App() {
                 })
               }
             />
-          )}
+          </View>
         </View>
 
         {/* Bottom Navigation Bar with icons + labels */}
@@ -550,6 +565,12 @@ const styles = StyleSheet.create({
   },
   content: {
     flex: 1,
+  },
+  tabPane: {
+    flex: 1,
+  },
+  tabPaneHidden: {
+    display: "none",
   },
   tabBar: {
     flexDirection: "row",

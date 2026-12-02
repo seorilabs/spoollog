@@ -362,6 +362,27 @@ export function unlockUnlimitedSpools(state: SpoolLogState): SpoolLogState {
   };
 }
 
+export function loadSampleSpools(state: SpoolLogState, nowIso: string): SpoolLogState {
+  const existingIds = new Set(state.spools.map((item) => item.id));
+  const candidates = createSampleSpools(nowIso).filter((sample) => !existingIds.has(sample.id));
+  if (candidates.length === 0) {
+    return state;
+  }
+
+  const remainingFreeSlots = state.unlimitedSpoolsUnlocked
+    ? candidates.length
+    : Math.max(0, FREE_ACTIVE_SPOOL_LIMIT - countActiveSpools(state.spools));
+  if (remainingFreeSlots <= 0) {
+    return state;
+  }
+
+  const toAdd = candidates.slice(0, remainingFreeSlots);
+  return {
+    ...state,
+    spools: [...toAdd, ...state.spools],
+  };
+}
+
 export interface InventorySummary {
   activeCount: number;
   archivedCount: number;

@@ -23,7 +23,18 @@ export function HistoryScreen({
   onRequestDeleteJob: (job: PrintJob) => void;
 }) {
   const summary = useMemo(() => getPrintLogSummary(state.printJobs), [state.printJobs]);
-  const currency = state.defaults.currency;
+  const totalCostDisplay = useMemo(() => {
+    if (summary.currencies.length === 0) {
+      return formatCurrency(0, state.defaults.currency);
+    }
+    if (summary.currencies.length === 1) {
+      const onlyCurrency = summary.currencies[0]!;
+      return formatCurrency(summary.costByCurrency[onlyCurrency] ?? 0, onlyCurrency);
+    }
+    return summary.currencies
+      .map((cur) => formatCurrency(summary.costByCurrency[cur] ?? 0, cur))
+      .join(" + ");
+  }, [summary, state.defaults.currency]);
 
   return (
     <ScrollView style={styles.root} contentContainerStyle={styles.content}>
@@ -46,7 +57,7 @@ export function HistoryScreen({
         <View style={[styles.kpiCard, { backgroundColor: palette.surface, borderColor: palette.border }]}>
           <Text style={[styles.kpiLabel, { color: palette.textMuted }]}>{t("log.kpiCost")}</Text>
           <Text style={[styles.kpiValue, { color: palette.accentText }]}>
-            {formatCurrency(summary.totalCost, currency)}
+            {totalCostDisplay}
           </Text>
         </View>
       </View>
@@ -90,7 +101,7 @@ export function HistoryScreen({
                       {job.jobName}
                     </Text>
                     <Text style={[styles.jobSub, { color: palette.textMuted }]} numberOfLines={1}>
-                      {`${job.createdAtIso.slice(0, 10)} · ${job.spoolBrand} ${job.spoolMaterial}`}
+                      {`${job.createdAtIso ? job.createdAtIso.slice(0, 10) : "-"} · ${job.spoolBrand} ${job.spoolMaterial}`}
                     </Text>
                   </View>
                   <View

@@ -142,7 +142,31 @@ export function deserializeSpoolLogState(raw: string | null): SpoolLogState {
     : [];
 
   const printJobs: PrintJob[] = Array.isArray(candidate.printJobs)
-    ? candidate.printJobs.filter(isPrintJobRecord)
+    ? candidate.printJobs.filter(isPrintJobRecord).map((job) => ({
+        id: job.id,
+        jobName: job.jobName,
+        spoolId: typeof job.spoolId === "string" ? job.spoolId : null,
+        spoolBrand: typeof job.spoolBrand === "string" ? job.spoolBrand : "Custom",
+        spoolMaterial:
+          typeof job.spoolMaterial === "string" &&
+          (job.spoolMaterial === "CUSTOM" || VALID_MATERIALS.has(job.spoolMaterial))
+            ? (job.spoolMaterial as FilamentMaterial | "CUSTOM")
+            : "CUSTOM",
+        spoolColorName: typeof job.spoolColorName === "string" ? job.spoolColorName : "",
+        spoolColorHex: typeof job.spoolColorHex === "string" ? job.spoolColorHex : "#64748B",
+        filamentGrams: Number.isFinite(job.filamentGrams) ? Math.max(0, job.filamentGrams) : 0,
+        printMinutes: Number.isFinite(job.printMinutes) ? Math.max(0, job.printMinutes) : 0,
+        quantity: Number.isFinite(job.quantity) && job.quantity >= 1 ? Math.round(job.quantity) : 1,
+        status: job.status,
+        totalCost: Number.isFinite(job.totalCost) ? Math.max(0, job.totalCost) : 0,
+        suggestedPrice: Number.isFinite(job.suggestedPrice) ? Math.max(0, job.suggestedPrice) : 0,
+        currency:
+          typeof job.currency === "string" && VALID_CURRENCIES.has(job.currency)
+            ? (job.currency as CurrencyCode)
+            : "USD",
+        notes: typeof job.notes === "string" ? job.notes : "",
+        createdAtIso: typeof job.createdAtIso === "string" ? job.createdAtIso : "",
+      }))
     : [];
 
   return {

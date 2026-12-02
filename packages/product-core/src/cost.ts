@@ -211,6 +211,8 @@ export interface PrintLogSummary {
   totalFilamentGrams: number;
   totalCost: number;
   totalSuggestedRevenue: number;
+  currencies: CurrencyCode[];
+  costByCurrency: Partial<Record<CurrencyCode, number>>;
 }
 
 export function getPrintLogSummary(jobs: readonly PrintJob[]): PrintLogSummary {
@@ -219,6 +221,7 @@ export function getPrintLogSummary(jobs: readonly PrintJob[]): PrintLogSummary {
   let totalFilamentGrams = 0;
   let totalCost = 0;
   let totalSuggestedRevenue = 0;
+  const costByCurrency: Partial<Record<CurrencyCode, number>> = {};
 
   for (const job of jobs) {
     if (job.status === "completed") {
@@ -227,12 +230,16 @@ export function getPrintLogSummary(jobs: readonly PrintJob[]): PrintLogSummary {
       failedJobs += 1;
     }
     totalFilamentGrams += Math.max(0, job.filamentGrams);
-    totalCost += Math.max(0, job.totalCost);
+    const safeCost = Math.max(0, job.totalCost);
+    totalCost += safeCost;
     totalSuggestedRevenue += Math.max(0, job.suggestedPrice);
+    const cur = job.currency ?? "USD";
+    costByCurrency[cur] = Number(((costByCurrency[cur] ?? 0) + safeCost).toFixed(2));
   }
 
   const totalJobs = jobs.length;
   const successRatePercent = totalJobs > 0 ? Math.round((completedJobs / totalJobs) * 100) : 0;
+  const currencies = Object.keys(costByCurrency) as CurrencyCode[];
 
   return {
     totalJobs,
@@ -242,5 +249,7 @@ export function getPrintLogSummary(jobs: readonly PrintJob[]): PrintLogSummary {
     totalFilamentGrams: Math.round(totalFilamentGrams),
     totalCost: Number(totalCost.toFixed(2)),
     totalSuggestedRevenue: Number(totalSuggestedRevenue.toFixed(2)),
+    currencies,
+    costByCurrency,
   };
 }
