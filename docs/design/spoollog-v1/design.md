@@ -1,8 +1,10 @@
 # SpoolLog v1 — 설계 정본
 
 - 버전: `v1.0` (`2026-12-02`)
-- 상태: 승인됨 (사용자 지시: 기획서 작성 후 저장소 생성·구현·로컬 검증·PR 병합까지 진행, Play 배포·심사 제외)
-- 상위 포트폴리오 기획서: `/Users/syous/AppFactory/plans/spoollog-spec.md`
+- 상태: 승인됨
+  - 1차 승인 (`2026-12-02`): 기획서 작성, 저장소 초기화, 구현, 로컬 검증 및 3회차 독립 UI/UX 검수, PR #1 병합(`0031d05`)
+  - 2차 승인 (`2026-12-02`): Google Play 공개 출시(`release.markets: ["google-play"]`, `release.until: "public"`), 전용 업로드 키 생성·백업, 개발 환경에서 대체 불가능한 네이티브 항목(실제 AdMob 테스트 광고·UMP 동의·SQLite JSON 백업 공유 및 전체 삭제·네이티브 스플래시 및 Play 내부 설치 실행)에 한정한 Android 실기기 검증 승인
+- 상위 제품 명세: `docs/01-planning/product-spec.md`
 
 ## 1. 목적·범위·근거
 계정·구독·서버 없이 100% 오프라인(`OPS = 0`)으로 3D 프린터 필라멘트 스풀 재고 추적(주방 저울 공스풀 보정 포함)과 출력 원가 계산·자동 차감·고객 견적서 생성을 제공하는 글로벌 무료 광고형 앱을 구축한다.
@@ -34,4 +36,5 @@
 `docs/design/spoollog-v1/test-plan.json` 참조 (`L3`, `redesign: true`, 개발 환경 정적 게이트 + Android CNG prebuild + RN Web Playwright E2E + 독립 리뷰 에이전트 3회차 UI/UX 검수).
 
 ## 7. 적용·운영·복구
-- 배포·심사는 이번 범위 밖. 향후 배포 시 `docs/06-release/release-checklist.md`와 GitHub Actions(`deploy-google-play.yml`) 절차로 진행한다.
+- 2차 승인에 따라 `docs/06-release/release-checklist.md`와 GitHub Actions(`init-release-version-ledger.yml` → `release-tag.yml` → `deploy-google-play.yml` → `promote-google-play.yml`)로 Google Play 공개 출시까지 진행한다.
+- 롤백이 필요하면 이전 정상 버전으로 새 패치 태그를 발급해 재배포하며, 첫 출시 후 90일간 Firebase SDK 없이 Google Play Console과 AdMob Console로만 지표를 추적한다.

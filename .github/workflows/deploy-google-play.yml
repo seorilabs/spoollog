@@ -15,7 +15,7 @@ on:
         description: "Google Play package ID(Backoffice binding 검증용)"
         type: string
         required: false
-        default: ""
+        default: "com.seorilabs.spoollog"
       upload:
         description: "true면 Google Play track에 업로드(false면 서명 AAB 아티팩트만 생성)"
         type: boolean
@@ -76,7 +76,7 @@ jobs:
       GOOGLE_PLAY_UPLOAD_KEY_PASSWORD: ${{ secrets.GOOGLE_PLAY_UPLOAD_KEY_PASSWORD }}
     with:
       release_tag: ${{ inputs.release_tag }}
-      package_name: ${{ inputs.package_name }}
+      package_name: ${{ inputs.package_name || 'com.seorilabs.spoollog' }}
       upload: ${{ inputs.upload }}
       track: ${{ inputs.track }}
       release_status: ${{ inputs.release_status }}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "features": [
+    {
+      "id": "spool-inventory",
+      "core": true,
+      "paths": [
+        "packages/product-core/src/spool.ts",
+        "apps/mobile/src/screens/SpoolsScreen.tsx",
+        "apps/mobile/src/components/SpoolFormModal.tsx",
+        "apps/mobile/src/components/SpoolVisualGauge.tsx"
+      ]
+    },
+    {
+      "id": "scale-tare-calibration",
+      "core": true,
+      "paths": [
+        "packages/product-core/src/presets.ts",
+        "apps/mobile/src/components/CalibrateScaleModal.tsx"
+      ]
+    },
+    {
+      "id": "print-cost-calculator",
+      "core": true,
+      "paths": [
+        "packages/product-core/src/cost.ts",
+        "apps/mobile/src/screens/CalculatorScreen.tsx",
+        "apps/mobile/src/components/CostBreakdownChart.tsx"
+      ]
+    },
+    {
+      "id": "print-history-auto-deduct",
+      "core": true,
+      "paths": [
+        "packages/product-core/src/spool.ts",
+        "apps/mobile/src/screens/HistoryScreen.tsx"
+      ]
+    },
+    {
+      "id": "customer-quote-export",
+      "core": true,
+      "paths": [
+        "packages/product-core/src/quote.ts",
+        "apps/mobile/src/components/QuoteModal.tsx"
+      ]
+    },
+    {
+      "id": "settings-backup-restore",
+      "core": false,
+      "foundation": true,
+      "paths": [
+        "packages/product-core/src/storage.ts",
+        "apps/mobile/src/screens/SettingsModal.tsx",
+        "apps/mobile/src/platform/runtime.tsx"
+      ]
+    },
+    {
+      "id": "ads-and-ump-consent",
+      "core": false,
+      "foundation": true,
+      "paths": [
+        "apps/mobile/src/platform/runtime.tsx",
+        "apps/mobile/app.config.ts"
+      ]
+    },
+    {
+      "id": "native-splash-and-launch",
+      "core": false,
+      "foundation": true,
+      "paths": [
+        "apps/mobile/app.config.ts",
+        "apps/mobile/assets/**"
+      ]
+    }
+  ]
+}
