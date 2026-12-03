@@ -80,11 +80,17 @@ export function SettingsModal({
     setFailureRate(String(defaults.failureRatePercent));
     setMarkup(String(defaults.markupPercent));
     setLowThreshold(String(defaults.lowStockThresholdPercent));
+  }, [defaults, visible]);
+
+  useEffect(() => {
+    if (!visible) {
+      return;
+    }
     setStatusMessage(null);
     setRestoreError(null);
     setRestoreOpen(false);
     setConfirmDeleteOpen(false);
-  }, [defaults, visible]);
+  }, [visible]);
 
   if (!visible) {
     return null;
