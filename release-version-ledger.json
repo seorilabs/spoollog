@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "release": {
-    "lastTag": "v1.0.2",
-    "lastSourceSha": "8ef3591cde21e08abb596985739d3b9556a68974",
-    "marketingVersion": "1.0.2"
+    "lastTag": "v1.0.3",
+    "lastSourceSha": "65fa2fdafe52433d2edd4ef3c87e467ac1e0ad88",
+    "marketingVersion": "1.0.3"
   },
   "android": {
     "authority": "github-ledger",
-    "lastVersionCode": 3,
+    "lastVersionCode": 4,
     "legacyFallbackSealed": true
   },
   "ios": {
