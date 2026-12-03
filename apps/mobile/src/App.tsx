@@ -420,6 +420,7 @@ export function App() {
           locale={locale}
           t={t}
           palette={palette}
+          onBeforeShare={() => foundation.suppressNextAppOpen(5_000)}
           onClose={() => setActiveModal(null)}
         />
 

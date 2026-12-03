@@ -11,6 +11,7 @@ import {
   TextInput,
   View,
 } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {
   CURRENCY_CONFIGS,
   CURRENCY_LIST,
@@ -48,6 +49,7 @@ export function SettingsModal({
   onConfirmDeleteAll: () => Promise<void>;
   onClose: () => void;
 }) {
+  const insets = useSafeAreaInsets();
   const [currency, setCurrency] = useState<CurrencyCode>(defaults.currency);
   const [kwhRate, setKwhRate] = useState(String(defaults.electricityRatePerKwh));
   const [watts, setWatts] = useState(String(defaults.printerWatts));
@@ -153,7 +155,14 @@ export function SettingsModal({
               </Pressable>
             </View>
 
-            <ScrollView ref={scrollRef} contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
+            <ScrollView
+              ref={scrollRef}
+              contentContainerStyle={[
+                styles.body,
+                { paddingBottom: Math.max(30, insets.bottom + 20) },
+              ]}
+              keyboardShouldPersistTaps="handled"
+            >
               <View
                 style={[styles.offlinePill, { backgroundColor: palette.inputBg, borderColor: palette.border }]}
               >
