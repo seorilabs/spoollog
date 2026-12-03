@@ -1,31 +1,23 @@
 {
-  "schemaVersion": 2,
-  "designId": "spoollog-v1",
+  "schemaVersion": 1,
   "level": "L3",
-  "redesign": true,
-  "baselineRef": "origin/main",
-  "environments": ["dev"],
+  "baseline": null,
   "changedFeatures": [
     "spool-inventory",
     "scale-tare-calibration",
     "print-cost-calculator",
     "print-history-auto-deduct",
     "customer-quote-export",
-    "settings-backup-restore"
+    "settings-backup-restore",
+    "ads-and-ump-consent",
+    "native-splash-and-launch"
   ],
-  "floorOverrides": [
-    {
-      "reason": "이번 승인 범위는 로컬 검증 및 PR 병합까지이며 Google Play 배포·심사 제출을 제외한다. 순수 도메인 로직과 RN UI 전체 흐름은 Node 단위 테스트, Android CNG prebuild, RN Web 개발 런타임 Playwright 실행 및 3회 독립 UI/UX 검수로 검증하며, 실제 AdMob/UMP 네이티브 SDK와 Play 설치 검수는 배포 착수 전 기기 사용 승인 절차를 거쳐 별도 진행한다.",
-      "replacementEvidence": "pnpm run check + pnpm run check:release + pnpm run prepare:android + RN Web Playwright E2E & 3-round independent UI/UX review"
-    }
-  ],
+  "environments": ["dev"],
+  "redesign": true,
+  "foundationRerun": false,
+  "floorOverrides": [],
   "release": {
-    "markets": [],
-    "until": "none"
-  },
-  "approval": {
-    "approvedBy": "user",
-    "approvedAt": "2026-12-02",
-    "note": "User selected #8 SpoolLog, plans/ spec folder, and direct implementation through local verification excluding Play submission."
+    "markets": ["google-play"],
+    "until": "public"
   }
 }

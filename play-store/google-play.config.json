@@ -1,30 +1,46 @@
 {
-  "developerAccountRole": "legacy_personal_ad_portfolio",
-  "expectedDeveloperAccountId": "5547060480954653351",
   "packageName": "com.seorilabs.spoollog",
   "defaultLanguage": "en-US",
-  "appName": {
-    "en": "SpoolLog: 3D Filament & Cost",
-    "ko": "스풀로그: 3D 필라멘트 재고·원가"
-  },
-  "contact": {
-    "email": "cs@seorilabs.com",
-    "website": "https://www.seorilabs.com"
-  },
+  "appType": "app",
+  "freeOrPaid": "free",
+  "contactEmail": "cs@seorilabs.com",
+  "contactWebsite": "https://www.seorilabs.com",
   "privacyPolicyUrl": "https://www.seorilabs.com/privacy/",
-  "monetization": {
-    "playBilling": false,
-    "ads": true,
-    "adNetwork": "AdMob + Open Bidding Mediation",
-    "umpConsent": true
+  "storeListing": {
+    "appName": {
+      "de-DE": "SpoolLog: 3D Filament & Kosten",
+      "en-US": "SpoolLog: 3D Filament & Cost",
+      "ja-JP": "SpoolLog: 3Dフィラメント在庫＆原価",
+      "ko-KR": "스풀로그: 3D 필라멘트 재고·원가"
+    },
+    "shortDescription": {
+      "de-DE": "Offline 3D-Filament-Inventar, Waagen-Tara-Tool & Druckkostenrechner.",
+      "en-US": "Offline 3D filament spool tracker, scale tare tool & print cost calculator.",
+      "ja-JP": "完全オフラインの3Dプリント用フィラメント残量管理・計量風袋補正・原価計算アプリ。",
+      "ko-KR": "계정 없는 오프라인 3D 필라멘트 스풀 재고, 저울 공스풀 보정 및 출력 원가 계산기."
+    },
+    "fullDescription": {
+      "de-DE": "SpoolLog verwaltet dein 3D-Druck-Filamentlager und berechnet Druckkosten komplett offline — ohne Konto, Abo oder eigenen Server.\n\nFILAMENT-BESTAND & WAAGEN-TARA\n- Verwalte PLA, PLA+, PETG, ABS, ASA, TPU, Nylon, PETG-CF und Silk PLA mit echten Farbmustern\n- Restgewicht (g), Fortschrittsbalken (%), geschätzte Restlänge (m) und Kilopreis auf einen Blick\n- Exakte Restmengen-Kalibrierung auf der Küchenwaage dank integrierter Leerspulen-Tara-Vorlagen (Bambu Lab, Prusament, eSUN, Overture, Polymaker, Sunlu, Generic)\n- Lagerstatus (Trockenbox, Offen, Trocknen) sowie Warnung bei niedrigem Bestand\n\n3D-DRUCKKOSTENRECHNER\n- Slicer-Gramm, Druckzeit und Menge eingeben für sofortige Gesamtkosten, empfohlenen Verkaufspreis und Gewinn\n- Sofortige Prüfung, ob die gewählte Spule für den Druck ausreicht\n- Gestapeltes Balkendiagramm für Filament, Strom, Druckerverschleiß und Extras\n- Ausschuss-Puffer, Leistung (W), Strompreis (/kWh), Maschinenstundensatz, Aufschlag und 10 Währungen\n\nDRUCKVERLAUF & KUNDENANGEBOT\n- Drucke mit einem Tipp protokollieren und Filament automatisch von der Spule abziehen\n- Beim Löschen eines Eintrags optional Gramm wieder auf die Spule zurückbuchen\n- Saubere Kundenangebote als Text oder druckbares HTML exportieren\n\n100 % OFFLINE & LOKALES BACKUP\n- Lokale SQLite-Speicherung auf dem Gerät ohne Anmeldung\n- JSON-Backup exportieren/wiederherstellen und alle Daten jederzeit lokal löschen",
+      "en-US": "SpoolLog keeps your 3D printing filament inventory and print costing accurate without accounts, cloud subscriptions, or self-hosted servers.\n\nFILAMENT SPOOL INVENTORY\n- Track PLA, PLA+, PETG, ABS, ASA, TPU, Nylon, PETG-CF, and Silk PLA spools with real color swatches\n- See remaining weight (g), percentage gauge, estimated remaining length (m), and cost per kg at a glance\n- Calibrate remaining filament accurately on a kitchen scale using built-in empty spool tare presets (Bambu Lab, Prusament, eSUN, Overture, Polymaker, Sunlu, Generic)\n- Track storage status (Dry Box, Open Air, Needs Drying) and get low-stock alerts before starting long prints\n- Search by brand, material, or color and archive finished spools\n\n3D PRINT COST CALCULATOR\n- Enter slicer filament grams, print time, and quantity to get instant total cost, suggested selling price, and net profit\n- Check immediately whether your selected spool has enough filament to finish the print\n- Visualize unit cost breakdown across filament, electricity, machine wear, and labor/hardware\n- Customize failure buffer, printer wattage, electricity rate per kWh, hourly machine rate, and target markup across 10 currencies\n\nPRINT LOG & CUSTOMER QUOTES\n- Log completed or failed prints in one tap and automatically deduct filament from the selected spool\n- Delete a print entry with an optional checkbox to restore the deducted grams back to the spool\n- Generate clean text or printable HTML customer quote sheets for custom 3D printing orders\n\nOFFLINE-FIRST & PRIVATE\n- Works 100% offline with on-device SQLite storage\n- No sign-up or forced subscription\n- Export and restore local JSON backups anytime, or erase all local data in one tap\n- Free and ad-supported (banner, rewarded unlock for unlimited active spools beyond 10 and quote export, frequency-capped interstitials)",
+      "ja-JP": "SpoolLogは、アカウント登録・サブスクリプション・自宅サーバー不要で使える完全オフラインの3Dプリンター向けフィラメント在庫管理＆印刷コスト計算アプリです。\n\nフィラメント在庫管理\n- PLA、PLA+、PETG、ABS、ASA、TPU、Nylon、PETG-CF、Silk PLAをカラースウォッチ付きで管理\n- 残量(g)、残量バー(%)、推定残り長さ(m)、kg単価を一目で確認\n- Bambu Lab、Prusament、eSUN、Overture、Polymaker、Sunluなどの空スプール(風袋)プリセットを使い、キッチンスケールで正確に実測補正\n- 防湿保管・開封済み・要乾燥のステータス管理と残少アラート\n\n3D印刷コスト計算\n- スライサーの使用量(g)・印刷時間・数量から総製造原価、推奨販売価格、見込利益を即座に算出\n- 選択したスプールの残量で印刷しきれるかをリアルタイム判定\n- 材料費・電気代・設備償却・その他コストの比率を積み上げグラフで可視化\n- 失敗予備率、消費電力(W)、電気単価(/kWh)、設備費(/時)、利益率、10通貨に対応\n\n印刷履歴＆お客様見積書\n- 完了・失敗の印刷をワンタップで記録し、スプール残量から自動減算\n- 履歴削除時に減算分をスプールへ戻すオプション付き\n- テキスト共有および印刷用HTMLのお客様見積書を作成可能\n\n完全オフライン＆ローカルバックアップ\n- 端末内SQLite保存でアカウント不要\n- JSONバックアップの書き出し・復元と全データ削除に対応",
+      "ko-KR": "SpoolLog(스풀로그)는 회원가입, 클라우드 구독, 별도 서버 없이 100% 오프라인으로 3D 프린터 필라멘트 재고와 출력 원가를 관리하는 도구입니다.\n\n필라멘트 스풀 재고 관리\n- PLA, PLA+, PETG, ABS, ASA, TPU, Nylon, PETG-CF, Silk PLA 재질과 실제 색상 스와치로 스풀을 한눈에 관리\n- 남은 무게(g), 잔량 게이지(%), 예상 남은 길이(m), kg당 단가를 즉시 확인\n- Bambu Lab, Prusament, eSUN, Overture, Polymaker, Sunlu 등 브랜드별 공스풀(Tare) 프리셋으로 주방 저울 실측 잔량을 정확하게 보정\n- 제습 보관, 개봉, 건조 필요 상태 표시와 잔량 부족·임계 알림\n\n3D 출력 원가 계산기\n- 슬라이서 예상 사용량(g), 출력 시간, 수량 입력으로 제조 원가, 권장 판매가, 예상 순이익을 실시간 계산\n- 선택한 스풀의 현재 잔량으로 출력 완료가 가능한지 부족량(g)까지 즉시 판정\n- 재료비, 전기료, 장비 유지비, 부자재·인건비 비중을 스택 막대 그래프로 시각화\n- 실패 여유율, 소비전력(W), 전기요금(/kWh), 장비 감가(/시간), 목표 마크업 및 10개 통화 기본 요율 지원\n\n출력 이력 및 고객 견적서\n- 완료·실패 출력을 원탭으로 기록하고 선택한 스풀 잔량에서 자동 차감\n- 기록 삭제 시 차감했던 필라멘트 무게를 스풀로 복원하는 옵션 제공\n- 주문 제작 고객에게 보낼 텍스트 견적서와 인쇄용 HTML 견적서 생성\n\n100% 오프라인 및 로컬 백업\n- 기기 내 SQLite 로컬 저장으로 인터넷과 계정 없이 동작\n- JSON 로컬 백업 내보내기·복원과 원탭 전체 데이터 삭제 제공\n- 무료 광고형(하단 배너, 활성 스풀 10개 초과 무제한 해금·견적서 생성 보상형, 빈도 제한 전면 광고)"
+    }
   },
-  "release": {
-    "track": "internal",
-    "artifact": "apps/mobile/android/app/build/outputs/bundle/release/app-release.aab"
+  "assets": {
+    "playIcon": "play-store/assets/icon-512.png",
+    "featureGraphic": "play-store/assets/feature-graphic.png",
+    "phoneScreenshots": [
+      "play-store/assets/screenshots/01-spools.png",
+      "play-store/assets/screenshots/02-scale-tare.png",
+      "play-store/assets/screenshots/03-cost-calculator.png",
+      "play-store/assets/screenshots/04-print-log.png"
+    ]
   },
-  "policy": {
-    "dataSafety": "no-account-on-device-storage-plus-admob-sdk-advertising-id-diagnostics",
-    "contentRating": "Everyone",
-    "targetAudience": "18+"
+  "contentDeclarations": {
+    "dataSafety": "확정 필요",
+    "contentRating": "확정 필요",
+    "targetAudience": "general-audience-not-children",
+    "ads": "yes",
+    "koreaDistribution": "yes"
   }
 }
