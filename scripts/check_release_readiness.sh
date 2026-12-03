@@ -9,6 +9,7 @@ required_files=(
   "docs/05-markets/google-play.md"
   "docs/06-release/release-checklist.md"
   "play-store/google-play.config.json"
+  "play-store/policy/data-safety.csv"
 )
 
 for file in "${required_files[@]}"; do

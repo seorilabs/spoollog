@@ -8,6 +8,7 @@
 - [x] Play Console 대상 계정에서 `com.seorilabs.spoollog` 앱 생성 및 Android Publisher API 접근 readback 확인
 - [x] AdMob Android 앱 및 4개 광고 단위(배너·전면·보상형·앱 오프닝) 생성 완료
 - [x] 전용 업로드 키스토어 생성·카탈로그 등록·암호화 백업·복원 검증 완료 및 GitHub `google-play` 환경·시크릿·변수 동기화 완료
-- [ ] `Initialize Release Version Ledger` → `Release Tag` → `Deploy Google Play` 순으로 AAB 빌드 및 내부 테스트 업로드
+- [x] Play Console 스토어 등록정보(4개 언어·아이콘·그래픽 이미지·스크린샷) 및 정책 선언(데이터 안전·콘텐츠 등급·타깃 연령·광고·앱 액세스·판매자 상태) 완료
+- [ ] `Release Tag` → `Deploy Google Play` 순으로 AAB 빌드 및 내부 테스트 업로드
 - [ ] 승인된 범위의 Android 실기기에서 실제 AdMob 테스트 광고·UMP 동의·SQLite JSON 백업 공유 및 전체 삭제·네이티브 스플래시 동작 검증
-- [ ] Play Console 스토어 등록정보·정책 선언(데이터 안전·콘텐츠 등급·타깃 연령·광고·앱 액세스) 완료 및 프로덕션 승격·제출
+- [ ] 프로덕션 승격·심사 제출 및 공개 확인
