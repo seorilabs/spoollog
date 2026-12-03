@@ -75,6 +75,7 @@ export interface PlatformBootstrapController {
   openPrivacyOptions: () => Promise<AdConsentState>;
   exportLocalBackup: () => Promise<string>;
   clearAllLocalData: () => Promise<void>;
+  suppressNextAppOpen: (durationMs?: number) => void;
 }
 
 export function usePlatformBootstrap(options: {
@@ -149,6 +150,8 @@ export function usePlatformBootstrap(options: {
     await storageRef.current.clearAll();
   }, []);
 
+  const suppressNextAppOpen = useCallback(() => {}, []);
+
   return {
     ready,
     consent,
@@ -158,6 +161,7 @@ export function usePlatformBootstrap(options: {
     openPrivacyOptions,
     exportLocalBackup,
     clearAllLocalData,
+    suppressNextAppOpen,
   };
 }
 

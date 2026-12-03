@@ -37,6 +37,7 @@ export interface PlatformBootstrapController {
   openPrivacyOptions: () => Promise<AppBootstrapController["consent"]>;
   exportLocalBackup: () => Promise<string>;
   clearAllLocalData: () => Promise<void>;
+  suppressNextAppOpen: (durationMs?: number) => void;
 }
 
 export function usePlatformBootstrap(options: {

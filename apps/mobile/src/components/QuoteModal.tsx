@@ -10,6 +10,7 @@ import {
   TextInput,
   View,
 } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {
   buildCustomerQuoteHtml,
   formatCustomerQuote,
@@ -32,6 +33,7 @@ export function QuoteModal({
   locale,
   t,
   palette,
+  onBeforeShare,
   onClose,
 }: {
   visible: boolean;
@@ -46,8 +48,10 @@ export function QuoteModal({
   locale: string;
   t: (key: string, params?: Record<string, string | number>) => string;
   palette: ThemePalette;
+  onBeforeShare?: () => void;
   onClose: () => void;
 }) {
+  const insets = useSafeAreaInsets();
   const [customerName, setCustomerName] = useState("");
   const [notes, setNotes] = useState("");
   const [feedback, setFeedback] = useState<string | null>(null);
@@ -128,7 +132,12 @@ export function QuoteModal({
 
   const handleShare = async (format: "text" | "html") => {
     const html = buildCustomerQuoteHtml(quoteInput, quoteLabels);
-    await shareQuoteDocument({ quoteId, text: previewText, html, format });
+    onBeforeShare?.();
+    try {
+      await shareQuoteDocument({ quoteId, text: previewText, html, format });
+    } finally {
+      onBeforeShare?.();
+    }
     setFeedback(format === "html" ? t("quote.exportedHtml") : t("quote.sharedText"));
   };
 
@@ -203,7 +212,11 @@ export function QuoteModal({
             <View
               style={[
                 styles.footerActions,
-                { borderTopColor: palette.border, backgroundColor: palette.surface },
+                {
+                  borderTopColor: palette.border,
+                  backgroundColor: palette.surface,
+                  paddingBottom: Math.max(16, insets.bottom + 12),
+                },
               ]}
             >
               <Pressable
