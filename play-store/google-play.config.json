@@ -37,8 +37,9 @@
     ]
   },
   "contentDeclarations": {
-    "dataSafety": "확정 필요",
-    "contentRating": "확정 필요",
+    "dataSafety": "completed-in-play-console: 2026-12-03",
+    "dataSafetyCsv": "play-store/policy/data-safety.csv",
+    "contentRating": "completed-in-play-console: 2026-12-03",
     "targetAudience": "general-audience-not-children",
     "ads": "yes",
     "koreaDistribution": "yes"
