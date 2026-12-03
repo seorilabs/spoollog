@@ -37,8 +37,8 @@
     ]
   },
   "contentDeclarations": {
-    "dataSafety": "pending-in-play-console",
-    "contentRating": "pending-in-play-console",
+    "dataSafety": "확정 필요",
+    "contentRating": "확정 필요",
     "targetAudience": "general-audience-not-children",
     "ads": "yes",
     "koreaDistribution": "yes"

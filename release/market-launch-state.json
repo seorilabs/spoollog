@@ -10,16 +10,19 @@
     "tag": "v1.0.0",
     "objective": "public_live",
     "countries": [],
-    "rolloutMode": "확정 필요"
+    "rolloutMode": "full"
   },
   "deploymentApproval": {
-    "status": "pending",
+    "status": "approved",
     "markets": [
       "google_play"
     ],
     "objective": "public_live",
-    "approvedAt": null,
-    "evidence": []
+    "approvedAt": "2026-12-02T22:48:44+09:00",
+    "evidence": [
+      "docs/design/spoollog-v1/test-plan.json",
+      "docs/design/spoollog-v1/design.md"
+    ]
   },
   "commonGates": {
     "candidate": {
@@ -52,7 +55,7 @@
       "objective": "public_live",
       "state": "pending",
       "identity": {
-        "applicationId": "확정 필요",
+        "applicationId": "com.seorilabs.spoollog",
         "version": "1.0.0",
         "build": "확정 필요"
       },
