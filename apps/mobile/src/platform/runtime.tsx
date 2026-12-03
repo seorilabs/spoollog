@@ -7,8 +7,26 @@ import {
   useAppBootstrap,
   type AppBootstrapController,
   type AppBootstrapOptions,
+  type PlatformAdUnitIdOverrides,
 } from "@seorilabs/app-mobile-kit";
 import type { KeyValueStoragePort } from "@seorilabs/product-core";
+
+// Read EXPO_PUBLIC_ADMOB_* inside app source (not node_modules) so Expo/Metro
+// statically inlines production AdMob unit IDs into the release Hermes bundle.
+const APP_ADMOB_UNIT_IDS: PlatformAdUnitIdOverrides = {
+  android: {
+    banner: process.env.EXPO_PUBLIC_ADMOB_ANDROID_BANNER_ID,
+    interstitial: process.env.EXPO_PUBLIC_ADMOB_ANDROID_INTERSTITIAL_ID,
+    rewarded: process.env.EXPO_PUBLIC_ADMOB_ANDROID_REWARDED_ID,
+    appOpen: process.env.EXPO_PUBLIC_ADMOB_ANDROID_APP_OPEN_ID,
+  },
+  ios: {
+    banner: process.env.EXPO_PUBLIC_ADMOB_IOS_BANNER_ID,
+    interstitial: process.env.EXPO_PUBLIC_ADMOB_IOS_INTERSTITIAL_ID,
+    rewarded: process.env.EXPO_PUBLIC_ADMOB_IOS_REWARDED_ID,
+    appOpen: process.env.EXPO_PUBLIC_ADMOB_IOS_APP_OPEN_ID,
+  },
+};
 
 export interface PlatformBootstrapController {
   ready: boolean;
@@ -27,6 +45,7 @@ export function usePlatformBootstrap(options: {
 }): PlatformBootstrapController {
   const bootstrapOptions: AppBootstrapOptions = {
     appSlug: options.appSlug,
+    adUnitIds: APP_ADMOB_UNIT_IDS,
     onHydrate: options.onHydrate,
   };
   return useAppBootstrap(bootstrapOptions);
@@ -44,6 +63,7 @@ export function PlatformBannerSlot({
   return (
     <AnchoredBanner
       canRequestAds={canRequestAds}
+      adUnitIds={APP_ADMOB_UNIT_IDS}
       backgroundColor={backgroundColor}
       dividerColor={dividerColor}
     />
