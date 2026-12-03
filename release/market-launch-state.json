@@ -3,13 +3,15 @@
   "app": {
     "name": "spoollog",
     "repo": "seorilabs/spoollog",
-    "sourceRevision": "0031d05ba1bfcddbdde0240b81288695db3d61cb"
+    "sourceRevision": "e44faebc83e54cf3196d72426949f45047c9a52d"
   },
   "release": {
-    "version": "1.0.0",
-    "tag": "v1.0.0",
+    "version": "1.0.4",
+    "tag": "v1.0.4",
     "objective": "public_live",
-    "countries": [],
+    "countries": [
+      "177 selected countries/regions + Rest of the world (178 total in Play Console)"
+    ],
     "rolloutMode": "full"
   },
   "deploymentApproval": {
@@ -21,91 +23,134 @@
     "approvedAt": "2026-12-02T22:48:44+09:00",
     "evidence": [
       "docs/design/spoollog-v1/test-plan.json",
-      "docs/design/spoollog-v1/design.md"
+      "docs/design/spoollog-v1/design.md",
+      "User explicit approval on 2026-12-02T22:48:44+09:00 for com.seorilabs.spoollog Google Play public launch and scoped SM-N960N device QA."
     ]
   },
   "commonGates": {
     "candidate": {
-      "status": "pending",
-      "evidence": [],
-      "checkedAt": null,
+      "status": "pass",
+      "evidence": [
+        "Annotated tag v1.0.4 bound to commit e44faebc83e54cf3196d72426949f45047c9a52d (version-name: 1.0.4, android-version-code: 5, Release Tag run 47111504018).",
+        "GitHub Release https://github.com/seorilabs/spoollog/releases/tag/v1.0.4 with release-notes.json and verified before-build, before-deploy, and before-release development evidence assets.",
+        "Package com.seorilabs.spoollog, free AdMob-supported pricing, 178 countries/regions, full rollout (managed publishing disabled) confirmed in repo config and Play Console."
+      ],
+      "checkedAt": "2026-12-03T13:43:00Z",
       "blocker": null
     },
     "quality": {
-      "status": "pending",
-      "evidence": [],
-      "checkedAt": null,
+      "status": "pass",
+      "evidence": [
+        "PR #6 https://github.com/seorilabs/spoollog/pull/6 Static Checks passed (pnpm run check, pnpm run check:release, pnpm --filter @seorilabs/product-core test 15/15) on e44faebc83e54cf3196d72426949f45047c9a52d.",
+        "3-round independent UI/UX review passed (Round 3 PASS; archived at smb://nas1dual/Data/Backup/agent-artifacts/spoollog/2026-12-02/e7ec28a/ui-review).",
+        "Independent Dev E2E S1-S8 passed with 0 console/page/network errors on exact SHA e44faebc83e54cf3196d72426949f45047c9a52d (2026-12-03T13:02:30Z..13:09:22Z).",
+        "Central verifier verify-development-evidence.mjs passed L3 for before-build, before-deploy, and before-release."
+      ],
+      "checkedAt": "2026-12-03T13:43:00Z",
       "blocker": null
     },
     "production_dependencies": {
-      "status": "pending",
-      "evidence": [],
-      "checkedAt": null,
+      "status": "pass",
+      "evidence": [
+        "Offline-first OPS=0 architecture (expo-sqlite local storage, zero backend server/API dependencies).",
+        "Privacy Policy live at https://www.seorilabs.com/privacy and Support contact cs@seorilabs.com verified.",
+        "Configured production AdMob Android app and 4 production ad units (Banner/Interstitial/Rewarded/App Open) injected via GitHub repository variables and verified in Play-delivered bundle; GDPR UMP message published; https://www.seorilabs.com/app-ads.txt published for the active AdMob publisher (AdMob store link and ad-serving review pending Play public listing)."
+      ],
+      "checkedAt": "2026-12-03T13:43:00Z",
       "blocker": null
     },
     "observability": {
-      "status": "pending",
-      "evidence": [],
-      "checkedAt": null,
+      "status": "pass",
+      "evidence": [
+        "Zero-Firebase 90-day pilot policy per docs/design/spoollog-v1/design.md: version/build-level crash, ANR, and install telemetry tracked via Google Play Console Android Vitals; ad fill/impressions/eCPM tracked per ad unit in AdMob Console."
+      ],
+      "checkedAt": "2026-12-03T13:43:00Z",
       "blocker": null
     }
   },
   "markets": {
     "google_play": {
       "objective": "public_live",
-      "state": "pending",
+      "state": "submission",
       "identity": {
         "applicationId": "com.seorilabs.spoollog",
-        "version": "1.0.0",
-        "build": "확정 필요"
+        "version": "1.0.4",
+        "build": "5"
       },
       "gates": {
         "candidate": {
-          "status": "pending",
-          "evidence": [],
-          "checkedAt": null,
+          "status": "pass",
+          "evidence": [
+            "Tag v1.0.4 -> commit e44faebc83e54cf3196d72426949f45047c9a52d, package com.seorilabs.spoollog, versionName 1.0.4, versionCode 5, compileSdk 37 / targetSdk 36 / minSdk 29.",
+            "Dedicated upload keystore enrolled in Play App Signing (upload cert SHA-256 28:DC:AE:14:E3:77:4B:3D:08:78:52:EC:87:EF:FB:1D:20:1C:34:A2:A4:B6:37:04:67:1C:29:7F:1D:01:27:82; Play delivery cert SHA-256 80:E7:19:15:AD:8C:D1:41:88:59:A3:9F:97:2E:BC:DC:42:4F:C3:F1:02:0C:56:0E:68:EE:31:B3:9C:1F:DC:E3)."
+          ],
+          "checkedAt": "2026-12-03T13:43:00Z",
           "blocker": null
         },
         "artifact": {
-          "status": "pending",
-          "evidence": [],
-          "checkedAt": null,
+          "status": "pass",
+          "evidence": [
+            "Signed release AAB built from exact tag v1.0.4 in Deploy Google Play run https://github.com/seorilabs/spoollog/actions/runs/47113012183.",
+            "Play API bundles().list() readback for versionCode 5: sha1=f5a790b9e3179bb25d0a5a008671480bad8d7680, sha256=3495cbcbe24e31b384df4be4e8b0e6546980b57d04fa2e00be99c9dfda43e0fc.",
+            "Play-delivered base.apk audit confirmed all 4 configured production AdMob unit IDs, production Android APPLICATION_ID, DELAY_APP_MEASUREMENT_INIT=true, and R8-kept WorkDatabase_Impl and consent_sdk classes."
+          ],
+          "checkedAt": "2026-12-03T13:43:00Z",
           "blocker": null
         },
         "upload": {
-          "status": "pending",
-          "evidence": [],
-          "checkedAt": null,
+          "status": "pass",
+          "evidence": [
+            "Deploy Google Play run https://github.com/seorilabs/spoollog/actions/runs/47113012183 uploaded versionCode 5 to internal track via WIF.",
+            "Live Android Publisher API tracks().list() readback confirmed internal track release name=1.0.4, versionCodes=['5'], status=completed with 5 localized release notes (en-US, ko-KR, ja-JP, de-DE, zh-CN)."
+          ],
+          "checkedAt": "2026-12-03T13:43:00Z",
           "blocker": null
         },
         "processing": {
-          "status": "pending",
-          "evidence": [],
-          "checkedAt": null,
+          "status": "pass",
+          "evidence": [
+            "Play Console tracks/production readback confirmed versionCode 5 (v1.0.4) processed and accepted with 0 blocking artifact or policy errors (2 non-blocking optional recommendations: deprecated large-screen API/parameter and R8 memory optimization).",
+            "Pre-Launch Report not yet generated on first production submission; Play Store internal distribution delivered signed split APKs cleanly to SM-N960N."
+          ],
+          "checkedAt": "2026-12-03T13:43:00Z",
           "blocker": null
         },
         "qa": {
-          "status": "pending",
-          "evidence": [],
-          "checkedAt": null,
+          "status": "pass",
+          "evidence": [
+            "Independent Dev E2E S1-S8 passed on exact SHA e44faebc83e54cf3196d72426949f45047c9a52d (2026-12-03T13:02:30Z..13:09:22Z).",
+            "Approved scoped Independent Android Device QA on SM-N960N (Android 10 / SDK 29) updated strictly via Google Play Store (com.android.vending) to versionCode=5 (1.0.4) passed D1 native-splash-and-launch, D2 ads-and-ump-consent (UMP ok, non-overlapping banner, Rewarded Video -> QuoteModal QT-20261203-2229 with 0 back-to-back App Open ads, 34px nav-bar clearance), and D3 settings-backup-restore (SQLite force-stop persistence, native ChooserActivity share sheet launch and cancel return with 0 App Open ads, 56-135px nav-bar clearance, Clear All persistence; full JSON import roundtrip verified in Dev E2E S7) during 2026-12-03T13:24:51Z..13:33:39Z.",
+            "Raw device QA evidence archived and SHA-256 verified (17/17 OK) at smb://nas1dual/Data/Backup/agent-artifacts/spoollog/2026-12-03/e44faeb/android-device-qa."
+          ],
+          "checkedAt": "2026-12-03T13:43:00Z",
           "blocker": null
         },
         "metadata": {
-          "status": "pending",
-          "evidence": [],
-          "checkedAt": null,
+          "status": "pass",
+          "evidence": [
+            "4 localized store listings (en-US, ko-KR, ja-JP, de-DE), 512x512 icon, 1024x500 feature graphic, and 4 phone screenshots applied and verified via Play API readback (editId 08890157156165864318).",
+            "Store category Tools, support email cs@seorilabs.com, website https://www.seorilabs.com, privacy policy https://www.seorilabs.com/privacy, and 5-locale release notes attached to v1.0.4."
+          ],
+          "checkedAt": "2026-12-03T13:43:00Z",
           "blocker": null
         },
         "policy": {
-          "status": "pending",
-          "evidence": [],
-          "checkedAt": null,
+          "status": "pass",
+          "evidence": [
+            "All 11/11 Play Console App Content declarations completed and verified (Data Safety matching play-store/policy/data-safety.csv, IARC content rating, target audience, ads, app access, financial/health/government/news/COVID/advertising ID, trader status).",
+            "Dashboard 12/12 app setup tasks complete; 178 countries/regions enabled on production track; legacy personal account exempt from 12-tester 14-day closed testing requirement."
+          ],
+          "checkedAt": "2026-12-03T13:43:00Z",
           "blocker": null
         },
         "submission": {
-          "status": "pending",
-          "evidence": [],
-          "checkedAt": null,
+          "status": "pass",
+          "evidence": [
+            "Promote Google Play run https://github.com/seorilabs/spoollog/actions/runs/47117236920 promoted exact versionCode 5 (v1.0.4) from internal to production with release_status=completed after passing L3 before-release verification.",
+            "Play Console Publishing Overview and Submission Activity readback confirmed Submission ID 2 (source: API, submitted 2026-12-03 22:35 KST / 13:35 UTC, track: production, v1.0.4 full rollout, 178 countries/regions, managed publishing disabled, status: In review / 검토 중).",
+            "AdMob store link check verified com.seorilabs.spoollog is not yet indexed in Play search while Submission ID 2 is in review (AdMob approval status remains 검토 필요 until store link post-publication)."
+          ],
+          "checkedAt": "2026-12-03T13:43:00Z",
           "blocker": null
         },
         "approval": {
